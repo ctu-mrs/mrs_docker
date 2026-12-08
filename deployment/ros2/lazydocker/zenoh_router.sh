@@ -1,5 +1,11 @@
 #!/bin/bash
 
+# The router is only needed when the session runs on Zenoh
+if [ "$RMW_IMPLEMENTATION" != "rmw_zenoh_cpp" ]; then
+  echo "RMW_IMPLEMENTATION=$RMW_IMPLEMENTATION, the zenoh router is not needed"
+  exit 0
+fi
+
 # Target UAV to check for Zenoh router connection
 UAV_NAME="${UAV_NAME:-uav30}"
 UAV_IP=$(getent hosts "$UAV_NAME" 2> /dev/null | awk '{print $1}')
