@@ -1,6 +1,5 @@
 #!/bin/bash
 
-# The router is only needed when the session runs on Zenoh
 if [ "$RMW_IMPLEMENTATION" != "rmw_zenoh_cpp" ]; then
   echo "RMW_IMPLEMENTATION=$RMW_IMPLEMENTATION, the zenoh router is not needed"
   exit 0
